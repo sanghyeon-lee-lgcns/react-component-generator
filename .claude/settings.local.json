@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(timeout 12 bash -c 'tail -f C:\\\\Users\\\\MASOCA~1\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--Users-masocampus-Desktop-react-component-generator\\\\4c9bec33-d6e4-47eb-bfd4-40853e02107a\\\\tasks\\\\bmxjufl83.output | grep -E \"Local:|ready|compiled successfully\"')"
+    ]
+  }
+}
