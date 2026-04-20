@@ -10,16 +10,37 @@ const PROVIDER_CONFIG = {
   google: { label: 'Google', placeholder: 'AIza...' },
 } as const;
 
+type Theme = 'retro' | 'modern';
+
 function App() {
   const [apiKey, setApiKey] = useState('');
   const [showKey, setShowKey] = useState(false);
   const [provider, setProvider] = useState<Provider>('google');
+  const [theme, setTheme] = useState<Theme>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('componentGeneratorTheme');
+      return (saved as Theme) || 'retro';
+    }
+    return 'retro';
+  });
   const [envKeys, setEnvKeys] = useState<Record<Provider, boolean>>({
     anthropic: false,
     google: false,
   });
   const { components, isLoading, error, generate, removeComponent, clearAll } =
     useComponentGenerator();
+
+  useEffect(() => {
+    localStorage.setItem('componentGeneratorTheme', theme);
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
+
+  useEffect(() => {
+    const saved = localStorage.getItem('componentGeneratorTheme');
+    if (saved) {
+      document.documentElement.setAttribute('data-theme', saved as Theme);
+    }
+  }, []);
 
   useEffect(() => {
     fetch('/api/config')
@@ -51,7 +72,15 @@ function App() {
           <p>컴포넌트를 설명하면 AI가 즉시 만들어드립니다</p>
         </div>
         <div className="header-right">
-          <div className="provider-select">
+          <button
+            className="btn-theme-toggle"
+            onClick={() => setTheme(theme === 'retro' ? 'modern' : 'retro')}
+            title={`${theme === 'retro' ? '모던' : '레트로'} 테마로 전환`}
+          >
+            {theme === 'retro' ? '🎮 레트로' : '💻 모던'}
+          </button>
+          <div className="header-controls">
+            <div className="provider-select">
             <label htmlFor="provider">Provider</label>
             <select
               id="provider"
@@ -89,6 +118,7 @@ function App() {
                 {showKey ? '숨기기' : '보기'}
               </button>
             </div>
+          </div>
           </div>
         </div>
       </header>
